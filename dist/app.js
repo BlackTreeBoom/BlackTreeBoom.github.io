@@ -83,6 +83,7 @@ const initialFilmLabel = filmButton.innerHTML;
 let filmReady = false;
 let filmObjectUrl;
 film.controls = false;
+film.setAttribute('aria-hidden', 'true');
 filmButton.hidden = false;
 filmButton.addEventListener('click', async () => {
   filmButton.disabled = true;
@@ -117,6 +118,7 @@ filmButton.addEventListener('click', async () => {
       film.src = filmObjectUrl;
       filmReady = true;
       film.controls = true;
+      film.removeAttribute('aria-hidden');
     }
     try {
       await film.play();
