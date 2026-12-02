@@ -1,0 +1,70 @@
+{
+  "name": "Wei Shan",
+  "name_zh": "单威",
+  "email": "202410194069@mail.scut.edu.cn",
+  "updated": "2026-12-03",
+  "github": "https://github.com/BlackTreeBoom",
+  "scholar": null,
+  "publications": [
+    {
+      "id": "luo2025ventilation",
+      "title": "Association between window ventilation frequency and depressive symptoms among older Chinese adults",
+      "authors": [
+        "Xinxin Luo",
+        "Yuanlong Wang",
+        "Zifan Zhu",
+        "Junjiao Ping",
+        "Biao Hou",
+        "Wei Shan",
+        "Zisheng Feng",
+        "Yanan Lin",
+        "Liangying Zhang",
+        "Yingli Zhang",
+        "Yongjun Wang"
+      ],
+      "journal": "Journal of Affective Disorders",
+      "year": 2025,
+      "volume": "368",
+      "pages": "607–614",
+      "doi": "10.1016/j.jad.2024.09.122",
+      "first_author": false,
+      "source": "https://pubmed.ncbi.nlm.nih.gov/39303883/"
+    },
+    {
+      "id": "shan2024obesity",
+      "title": "Prevalence of and factors associated with overweight and obesity in patients with severe mental disorders in Shenzhen: results from the urban Chinese population",
+      "authors": [
+        "Wei Shan",
+        "Zhijian Zhou",
+        "Guojun Wang",
+        "Xiaodong Peng"
+      ],
+      "journal": "Public Health Nutrition",
+      "year": 2024,
+      "volume": "27",
+      "pages": "e227",
+      "doi": "10.1017/S1368980024001988",
+      "first_author": true,
+      "source": "https://doi.org/10.1017/S1368980024001988"
+    },
+    {
+      "id": "shan2024insomnia",
+      "title": "Prevalence of insomnia and associations with depression, anxiety among adults in Guangdong, China: A large-scale cross-sectional study",
+      "authors": [
+        "Wei Shan",
+        "Xiaodong Peng",
+        "Wenyan Tan",
+        "Zhijian Zhou",
+        "Haiyan Xie",
+        "ShiBin Wang"
+      ],
+      "journal": "Sleep Medicine",
+      "year": 2024,
+      "volume": "115",
+      "pages": "39–47",
+      "doi": "10.1016/j.sleep.2024.01.023",
+      "first_author": true,
+      "source": "https://pubmed.ncbi.nlm.nih.gov/38330694/"
+    }
+  ]
+}
