@@ -66,5 +66,16 @@
       "first_author": true,
       "source": "https://pubmed.ncbi.nlm.nih.gov/38330694/"
     }
-  ]
+  ],
+  "achievement": {
+    "project": "SLA-TriMix",
+    "competition": "NeurIPS 2026 RoboSyn-Challenge",
+    "rank": 3,
+    "year": 2026,
+    "report_status": "Registered as a NeurIPS 2026 workshop contribution",
+    "competition_url": "https://robosyn-bench.net/",
+    "report_url": null,
+    "video": "assets/sla-trimix/manifest.json",
+    "poster": "assets/sla-trimix-poster.jpg"
+  }
 }

@@ -31,3 +31,16 @@ python3 -m http.server 8765 --directory dist --bind 127.0.0.1
 原始简历与盖章实习证明不在站点仓库中。网站肖像直接提取自用户提供的简历；没有生成或修改人物身份。实习月份采用盖章证明的 2024.09—2025.07。资料核对与开源方案调研记录位于站点目录外的 `research/`。
 
 站点为独立原创实现；参考 Chenyaofo 的信息组织方式，以及 Academic Pages、al-folio 的学术主页实践，没有复制他人的照片、文案或页面源码。
+
+
+## December 2026 redesign
+
+The homepage includes the SLA-TriMix project, the team's third-place result at NeurIPS 2026 RoboSyn-Challenge, and its report registered as a NeurIPS 2026 workshop contribution. These statuses were confirmed by the site owner; the public announcement and report link are pending.
+
+The complete promotional film is served on demand from `dist/assets/sla-trimix/manifest.json` (2:44, 8.6 MB), with its original audio. It does not autoplay. Manrope is self-hosted with its OFL license.
+
+Edit `profile.json` for publication and project data, `build.py` for bilingual copy and page structure, and `dist/styles.css` for design. Run `python3 build.py` to rebuild HTML. Run `python3 make_cv.py` to regenerate the public PDF (requires PyMuPDF).
+
+Design guidance: Anthropic Frontend Design skill. No third-party skill installer was executed.
+
+The video is stored as 512 KiB binary parts. The player fetches them on request and reconstructs the exact original MP4 in memory. It preserves the complete film and audio without third-party player dependencies.

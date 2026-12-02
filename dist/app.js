@@ -74,3 +74,64 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 window.addEventListener('resize', updateActiveNav);
 updateActiveNav();
+
+// Fetch small static assets only after the visitor requests the complete film.
+const film = document.getElementById('project-video');
+const filmButton = document.getElementById('film-play');
+const filmStatus = document.getElementById('video-status');
+const initialFilmLabel = filmButton.innerHTML;
+let filmReady = false;
+let filmObjectUrl;
+film.controls = false;
+filmButton.hidden = false;
+filmButton.addEventListener('click', async () => {
+  filmButton.disabled = true;
+  filmStatus.textContent = '';
+  try {
+    if (!filmReady) {
+      const manifestUrl = new URL(film.dataset.manifest, document.baseURI);
+      const manifestResponse = await fetch(manifestUrl, { cache: 'no-cache' });
+      if (!manifestResponse.ok) throw new Error('Video manifest unavailable');
+      const manifest = await manifestResponse.json();
+      const pieces = new Array(manifest.parts.length);
+      let next = 0;
+      let loaded = 0;
+      const progress = () => {
+        const percent = Math.round(loaded / manifest.bytes * 100);
+        filmButton.innerHTML = `<span>${language === 'zh' ? '正在加载视频' : 'Loading film'} ${percent}%</span>`;
+      };
+      progress();
+      const worker = async () => {
+        while (next < manifest.parts.length) {
+          const index = next++;
+          const response = await fetch(new URL(manifest.parts[index], manifestUrl));
+          if (!response.ok) throw new Error('Video part unavailable');
+          pieces[index] = await response.arrayBuffer();
+          loaded += pieces[index].byteLength;
+          progress();
+        }
+      };
+      await Promise.all(Array.from({ length: Math.min(4, pieces.length) }, worker));
+      if (loaded !== manifest.bytes) throw new Error('Incomplete video');
+      filmObjectUrl = URL.createObjectURL(new Blob(pieces, { type: manifest.mime }));
+      film.src = filmObjectUrl;
+      filmReady = true;
+      film.controls = true;
+    }
+    try {
+      await film.play();
+      filmButton.hidden = true;
+    } catch (_) {
+      filmButton.innerHTML = initialFilmLabel;
+      filmStatus.textContent = language === 'zh' ? '视频已准备好，请点击播放。' : 'The film is ready. Press play to start.';
+    }
+  } catch (_) {
+    filmButton.innerHTML = initialFilmLabel;
+    filmStatus.textContent = language === 'zh' ? '视频暂时未能加载，请检查网络后重试。' : 'The film could not load. Check your connection and try again.';
+  } finally {
+    filmButton.disabled = false;
+  }
+});
+window.addEventListener('pagehide', event => {
+  if (!event.persisted && filmObjectUrl) URL.revokeObjectURL(filmObjectUrl);
+});

@@ -9,7 +9,7 @@ doc = fitz.open()
 page = doc.new_page(width=595, height=842)
 y = 45
 ink = (0.12, 0.17, 0.21)
-green = (0.09, 0.42, 0.38)
+green = (0.08, 0.32, 0.53)
 muted = (0.34, 0.40, 0.43)
 
 def lines(text, size=10, font='helv', color=ink, gap=3):
@@ -38,6 +38,11 @@ lines('WEI SHAN',25,'hebo')
 y += 4
 lines('Ph.D. Student | South China University of Technology',11,'helv',green)
 lines(data['email']+' | Guangzhou, China',9,'helv',muted)
+lines('blacktreeboom.github.io',9,'helv',green)
+section('Selected competition achievement')
+lines('Third Place Worldwide | NeurIPS 2026 RoboSyn-Challenge',10,'hebo')
+lines('SLA-TriMix: Real-guided synthetic data generation and three-stage training for bimanual manipulation.',9.5,'helv',muted)
+lines('Team report registered as a NeurIPS 2026 workshop contribution.',9.5,'helv',muted)
 section('Research interests')
 lines('Embodied intelligence, robot learning, reliable manipulation, vision-language-action policy execution, and physical understanding and memory from visual feedback.')
 section('Education')
