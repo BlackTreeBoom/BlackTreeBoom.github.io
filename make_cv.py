@@ -59,7 +59,9 @@ for title,detail in [
     lines(title,10,'hebo'); lines(detail,9.5,'helv',muted); y += 4
 section('Selected publications')
 for p in data['publications']:
-    author = 'Wei Shan et al.' if p['first_author'] else 'Xinxin Luo et al. (including Wei Shan)'
+    author = p['authors'][0] + ' et al.'
+    if not p['first_author']:
+        author += f" (Wei Shan, author {p['authors'].index('Wei Shan') + 1} of {len(p['authors'])})"
     lines(author+' '+p['title']+'.',9,'helv')
     lines(p['journal']+', '+str(p['year'])+'. DOI: '+p['doi'],8.5,'helv',green)
     y += 5
