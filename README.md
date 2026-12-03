@@ -1,6 +1,6 @@
 # Wei Shan · 单威 — Academic Homepage
 
-一个静态、中英双语、可部署到 GitHub Pages 的个人学术主页。默认显示英文，语言选择保存在浏览器本地。
+一个静态、中英双语、可部署到 GitHub Pages 的个人学术主页。每次打开默认显示英文，右上角 EN / 中文按钮切换整页内容；语言选择仅在当前页面内生效。
 
 ## 内容维护
 
@@ -44,3 +44,7 @@ Edit `profile.json` for publication and project data, `build.py` for bilingual c
 Design guidance: Anthropic Frontend Design skill. No third-party skill installer was executed.
 
 The video is stored as 512 KiB binary parts. The player fetches them on request and reconstructs the exact original MP4 in memory. It preserves the complete film and audio without third-party player dependencies.
+
+## Design refinement, 2026-12-03
+
+The current layout uses an oversized typographic identity, a larger project film, a publication sidebar, and chronological education/experience rows. Design decisions and the three reference skills are documented in `DESIGN.md`. Fresh visits always start in English; the EN / 中文 controls switch all bilingual content without inheriting older browser preferences.

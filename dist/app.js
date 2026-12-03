@@ -1,5 +1,5 @@
 'use strict';
-const toggle = document.getElementById('language-toggle');
+const languageButtons = [...document.querySelectorAll('[data-language-choice]')];
 let language = 'en';
 let selectedFilter = 'all';
 let toastTimer;
@@ -11,14 +11,13 @@ function setLanguage(lang) {
   language = lang === 'zh' ? 'zh' : 'en';
   document.body.dataset.language = language;
   document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
-  toggle.textContent = language === 'en' ? '中文' : 'EN';
-  toggle.setAttribute('aria-label', language === 'en' ? '切换为中文' : 'Switch to English');
+  languageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.languageChoice === language)));
   document.title = language === 'zh' ? '单威 · Wei Shan | 个人学术主页' : 'Wei Shan · 单威 | Embodied Intelligence';
   updateCount();
-  try { localStorage.setItem('wei-shan-language', language); } catch (_) {}
+  updateActiveNav();
 }
-try { setLanguage(localStorage.getItem('wei-shan-language') || 'en'); } catch (_) { setLanguage('en'); }
-toggle.addEventListener('click', () => setLanguage(language === 'en' ? 'zh' : 'en'));
+// Every fresh visit starts in English. Language changes are explicit and page-local.
+languageButtons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.languageChoice)));
 document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
   selectedFilter = button.dataset.filter;
   document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
@@ -62,6 +61,9 @@ function updateActiveNav() {
     const section = document.querySelector(link.hash);
     if (section && section.getBoundingClientRect().top <= 140) current = link;
   });
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+    current = navLinks[navLinks.length - 1];
+  }
   navLinks.forEach(link => {
     const active = link === current;
     link.classList.toggle('active', active);
@@ -73,7 +75,7 @@ window.addEventListener('scroll', () => {
   if (!scrollScheduled) { scrollScheduled = true; requestAnimationFrame(updateActiveNav); }
 }, { passive: true });
 window.addEventListener('resize', updateActiveNav);
-updateActiveNav();
+setLanguage('en');
 
 // Fetch small static assets only after the visitor requests the complete film.
 const film = document.getElementById('project-video');
