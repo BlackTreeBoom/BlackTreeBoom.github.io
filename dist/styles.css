@@ -21,6 +21,9 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
 /* Homepage: a compact personal profile alongside the research introduction and news. */
+.landing-page .home-section{min-height:calc(100vh - 150px)}
+.landing-page .home-intro h2{display:none}
+.landing-page .home-intro{padding-top:2px}
 .home-section{display:grid;grid-template-columns:238px minmax(0,1fr);gap:68px;padding-block:66px 78px;align-items:start}
 .profile-rail{min-width:0;padding-right:28px;border-right:1px solid var(--line)}
 .profile-photo{width:188px;aspect-ratio:1;overflow:hidden;border-radius:50%;background:var(--cloud);border:5px solid var(--paper);box-shadow:0 0 0 1px var(--line);margin:0 0 24px}

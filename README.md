@@ -1,6 +1,6 @@
 # Wei Shan · 单威 — Academic Homepage
 
-一个静态、中英双语、可部署到 GitHub Pages 的个人学术主页。每次打开默认显示英文，右上角 EN / 中文按钮切换整页内容；语言选择仅在当前页面内生效。
+一个静态、中英双语、可部署到 GitHub Pages 的个人学术网站。`index.html` 是独立的 Homepage；原有完整页面位于 `profile.html`，包含教育、项目、论文与联系等栏目。每次打开默认显示英文，右上角 EN / 中文按钮切换当前页内容；切换页面后重新以英文显示。
 
 ## 内容维护
 
@@ -8,6 +8,7 @@
 - `build.py`：双语简介、研究方向、教育与经历，生成静态 HTML。
 - `dist/styles.css`：响应式版式。
 - `dist/app.js`：中英切换、第一作者筛选、引用与邮箱复制。
+- `dist/homepage.js`：独立首页的中英切换和旧章节链接兼容。
 - `make_cv.py`：生成不含电话、身份证信息等个人字段的公开版英文 CV。
 
 ```sh
@@ -16,7 +17,9 @@ python3 make_cv.py  # 需安装 PyMuPDF；网页本身不依赖此库
 python3 -m http.server 8765 --directory dist --bind 127.0.0.1
 ```
 
-`dist/` 即完整网站；无第三方字体、统计、追踪脚本和运行时外部依赖。首页在禁用 JavaScript 时仍可阅读英文内容、打开论文链接和查看 BibTeX。
+`dist/` 即完整网站；无第三方字体、统计、追踪脚本和运行时外部依赖。禁用 JavaScript 时仍可阅读英文内容，并从资料页打开论文链接和查看 BibTeX。
+
+旧的根网址章节链接（例如 `/#education`）会转到 `profile.html#education`。主页导航中的 Homepage 指向独立首页；Home 及其他栏目指向完整资料页。
 
 ## GitHub Pages
 
@@ -52,3 +55,7 @@ The current layout uses an oversized typographic identity, a larger project film
 ## Homepage and education layout, 2026-12-04
 
 The opening uses a personal profile rail beside a short bilingual introduction and verified news. Education now follows the opening as the first complete section, with official emblems for South China University of Technology, Southern University of Science and Technology, and Central South University. The official asset URLs and identification notes are in `dist/assets/university-logos/SOURCES.md`. The project film, research themes, four verified journal papers, experience, and contact remain on the page.
+
+## Separate Homepage, 2026-12-04
+
+The site's root is now a standalone Homepage inspired by the owner's visual reference: portrait and contact information on the left, an introduction and verified news on the right. The previous full page is preserved at `profile.html`; its existing sections, CV, publications, university emblems and project film remain there. A new Homepage link precedes the previous Home link in both navigation bars. Legacy root hashes redirect to the matching full-page section.

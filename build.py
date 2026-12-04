@@ -72,7 +72,7 @@ def education_row(row):
       <p class="education-detail">{t(detail_en,detail_zh)}</p></div>
     </article>'''
 
-nav = ''.join(f'<a href="#{i}">{t(en,zh)}</a>' for i,en,zh in [('home','Home','首页'),('education','Education','教育'),('work','Work','项目'),('publications','Publications','论文'),('contact','Contact','联系')])
+nav = f'<a href="index.html">{t("Homepage","主页")}</a>' + ''.join(f'<a href="#{i}">{t(en,zh)}</a>' for i,en,zh in [('home','Home','首页'),('education','Education','教育'),('work','Work','项目'),('publications','Publications','论文'),('contact','Contact','联系')])
 email = e(D['email'])
 a = D['achievement']
 social = ''.join(f'<a href="{e(D[k])}" target="_blank" rel="noopener noreferrer">{label}</a>' for k,label in [('github','GitHub'),('scholar','Google Scholar')] if D.get(k))
@@ -85,7 +85,7 @@ head = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 <meta property="og:image" content="https://blacktreeboom.github.io/assets/sla-trimix-poster.jpg">
 <link rel="canonical" href="https://blacktreeboom.github.io/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261204-home2"><script src="app.js?v=20261204-home2" defer></script></head>'''
+<link rel="stylesheet" href="styles.css?v=20261204-landing1"><script src="app.js?v=20261204-landing1" defer></script></head>'''
 html = head + f'''<body data-language="en"><a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="header-inner"><a class="wordmark" href="#home" aria-label="Wei Shan homepage"><span class="monogram" aria-hidden="true">ws.</span><span>Wei Shan</span></a><nav aria-label="Main navigation">{nav}</nav><div class="header-actions"><div class="language-switch" role="group" aria-label="Choose language"><button type="button" data-language-choice="en" aria-label="Switch to English" aria-pressed="true">EN</button><button type="button" data-language-choice="zh" aria-label="切换为中文" aria-pressed="false">中文</button></div><a class="cv-link" href="assets/wei-shan-cv.pdf" target="_blank" rel="noopener">{t('Download CV','下载简历')}</a></div></div></header>
 <main id="main"><section id="home" class="home-section wrap" aria-label="Homepage"><aside class="profile-rail">
@@ -112,7 +112,26 @@ html = head + f'''<body data-language="en"><a class="skip" href="#main">Skip to 
 <section id="honors" class="honors-section wrap"><h2>{t('Selected honors','部分荣誉')}</h2><ul class="honors"><li><strong>{t('Third place worldwide','全球第三名')}</strong><span>NeurIPS 2026 RoboSyn-Challenge</span></li><li><strong>{t('Outstanding Graduate','优秀毕业生')}</strong><span>{t('Southern University of Science and Technology','南方科技大学')}</span></li><li><strong>{t('First Prize','一等奖')}</strong><span>{t('Human Anatomy Drawing Competition, Central South University','中南大学人体解剖学绘图大赛')}</span></li><li><strong>{t('Second Prize','二等奖')}</strong><span>{t('University-level “Internet+” Innovation and Entrepreneurship Competition','“互联网+”大学生创新创业大赛 · 校级')}</span></li></ul></section>
 <section id="contact" class="contact-section"><div class="contact wrap"><div><h2>{t('Let’s exchange ideas.','一起交流新的想法。')}</h2><p>{t('For research conversations and collaboration.','欢迎学术交流与科研合作。')}</p><a class="contact-email" href="mailto:{email}">{email}</a></div><div class="contact-actions"><button id="copy-email" type="button">{t('Copy email','复制邮箱')}</button><div>{social}<a href="assets/wei-shan-cv.pdf" target="_blank" rel="noopener">CV / PDF</a></div></div></div></section>
 <footer class="wrap"><span>© 2026 Wei Shan · 单威</span><span>{t('Updated December 2026','更新于 2026 年 12 月')}</span><a href="#home">{t('Back to top','回到顶部')}</a></footer></main><div id="toast" role="status" aria-live="polite"></div></body></html>'''
-(OUT / 'index.html').write_text(html)
+# Preserve the full existing page at profile.html. Its sections and local anchors stay intact.
+profile_head = head.replace('content="https://blacktreeboom.github.io/"', 'content="https://blacktreeboom.github.io/profile.html"').replace('href="https://blacktreeboom.github.io/"', 'href="https://blacktreeboom.github.io/profile.html"')
+profile_html = html.replace(head, profile_head, 1)
+(OUT / 'profile.html').write_text(profile_html)
+
+# The new first page reuses the verified profile/news content, so future copy edits
+# in the full page flow into the standalone Homepage without drifting.
+header = html[html.index('<header class="header">'):html.index('</header>') + len('</header>')]
+header = header.replace('class="wordmark" href="#home"', 'class="wordmark" href="index.html"', 1)
+header = header.replace('href="#', 'href="profile.html#')
+header = header.replace('<a href="index.html">', '<a href="index.html" class="active" aria-current="page">', 1)
+home = html[html.index('<section id="home"'):html.index('<section id="education"')]
+home = home.replace('id="home"', 'id="homepage"', 1).replace('id="news"', 'id="landing-news"', 1).replace('href="#work"', 'href="profile.html#work"', 1)
+landing_head = head.replace('app.js?v=20261204-landing1', 'homepage.js?v=20261204-landing2')
+legacy_hashes = ('home', 'news', 'education', 'work', 'research', 'publications', 'experience', 'honors', 'contact')
+legacy_redirect = '<script>if (/^#(' + '|'.join(legacy_hashes) + ')$/.test(location.hash)) location.replace("profile.html" + location.hash);</script>'
+landing_head = landing_head.replace('</head>', legacy_redirect + '</head>')
+landing_html = landing_head + f'''<body class="landing-page" data-language="en"><a class="skip" href="#main">Skip to content</a>
+{header}<main id="main">{home}<footer class="wrap"><span>© 2026 Wei Shan · 单威</span><span>{t('Updated December 2026','更新于 2026 年 12 月')}</span><a href="#homepage">{t('Back to top','回到顶部')}</a></footer></main></body></html>'''
+(OUT / 'index.html').write_text(landing_html)
 (OUT / 'assets/publications.bib').write_text('\n\n'.join(bib(p) for p in D['publications'])+'\n')
 (OUT / '.nojekyll').write_text('')
-print('Built bilingual homepage with SLA-TriMix project and video.')
+print('Built standalone bilingual Homepage and full profile with SLA-TriMix film.')

@@ -56,9 +56,9 @@ document.querySelectorAll('.copy-bib').forEach(button => button.addEventListener
 const navLinks = [...document.querySelectorAll('nav a')];
 let scrollScheduled = false;
 function updateActiveNav() {
-  let current = navLinks[0];
+  let current = navLinks.find(link => link.hash) || navLinks[0];
   navLinks.forEach(link => {
-    const section = document.querySelector(link.hash);
+    const section = link.hash ? document.getElementById(link.hash.slice(1)) : null;
     if (section && section.getBoundingClientRect().top <= 140) current = link;
   });
   if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
