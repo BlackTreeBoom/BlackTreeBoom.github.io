@@ -48,3 +48,7 @@ The video is stored as 512 KiB binary parts. The player fetches them on request 
 ## Design refinement, 2026-12-03
 
 The current layout uses an oversized typographic identity, a larger project film, a publication sidebar, and chronological education/experience rows. Design decisions and the three reference skills are documented in `DESIGN.md`. Fresh visits always start in English; the EN / 中文 controls switch all bilingual content without inheriting older browser preferences.
+
+## Homepage and education layout, 2026-12-04
+
+The opening uses a personal profile rail beside a short bilingual introduction and verified news. Education now follows the opening as the first complete section, with official emblems for South China University of Technology, Southern University of Science and Technology, and Central South University. The official asset URLs and identification notes are in `dist/assets/university-logos/SOURCES.md`. The project film, research themes, four verified journal papers, experience, and contact remain on the page.

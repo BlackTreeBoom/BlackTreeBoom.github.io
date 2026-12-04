@@ -19,3 +19,55 @@
 @media(max-width:560px){html{scroll-padding-top:132px}.wrap,.header-inner{width:calc(100% - 40px)}.header-inner{padding-top:10px}.wordmark{font-size:14px;gap:8px}.monogram{width:34px;height:34px;font-size:21px;border-radius:10px}.header-actions{gap:12px;font-size:13px}.language-switch{padding:2px}.language-switch button{min-width:44px;min-height:44px;padding-inline:7px}.cv-link{font-size:13px}.header nav{font-size:14px}.header nav a{min-height:50px}.hero{padding-top:36px;grid-template-columns:minmax(0,1fr) 104px;column-gap:20px}.hero-copy{display:contents}.hero h1{grid-column:1;grid-row:1;display:block;font-size:clamp(2.2rem,9.5vw,3rem);margin-bottom:8px;align-self:end;letter-spacing:-.04em}.hero h1>span{display:block;font-size:23px;margin-top:10px}.position{grid-column:1;grid-row:2;font-size:14px;line-height:1.75;margin:12px 0 0}.portrait-block{grid-column:2;grid-row:1/3;align-self:start;padding:0}.portrait-frame{border-radius:8px}.portrait{width:104px;height:123px}.portrait-block figcaption{display:none}.hero-title,.hero-description,.hero-links{grid-column:1/-1}.hero-title{font-size:clamp(25px,7.5vw,29px);margin-top:32px;margin-bottom:20px}.hero-description{font-size:16px;margin-bottom:24px}.hero-links{font-size:14px;gap:24px}.primary-link{padding-inline:18px}.hero-foot{flex-wrap:wrap;justify-content:flex-start;gap:8px 20px;margin-top:36px;font-size:14px;padding-block:20px}.feature-section{padding-block:40px}.feature-copy{display:block}.feature-copy h2{font-size:40px}.feature-context{font-size:14px;margin-bottom:20px}.award-result{font-size:19px;margin-bottom:20px}.feature-description{font-size:16px}.workshop-note{font-size:15px;margin-bottom:16px}.film figcaption{font-size:13px;gap:8px}.film-play>span{font-size:14px;padding:9px 16px;min-height:48px}.video-shell{border-radius:10px}h2{font-size:29px}.research-section{padding-block:56px;gap:28px}.research-section .section-heading{display:block}.research-section .section-heading>p{font-size:16px;margin:0}.bio{font-size:16px}.research-list{grid-template-columns:1fr;gap:28px}.research-list h3{font-size:19px;margin-bottom:10px}.publications-section{padding-block:48px}.publications-section .section-heading{display:block}.publications-section .section-heading h2{font-size:29px}.publications-section .subtle-link{margin-top:4px}.publication-layout{gap:24px}.filters{gap:2px;padding-bottom:20px}.filters button{padding-inline:10px;font-size:13px}#paper-count{font-size:13px}.paper{grid-template-columns:1fr;gap:8px;padding-block:28px}.paper-year{font-size:14px}.paper h3{font-size:18px;line-height:1.6}.authors{font-size:15px}.bib-panel{padding:16px}.journey{grid-template-columns:1fr;gap:48px;padding-block:56px 48px}.journey .section-heading{margin-bottom:28px}.timeline-row h3{font-size:19px}.honors-section{gap:28px;padding-block:36px 48px}.honors li{grid-template-columns:1fr;gap:4px;padding-bottom:24px;font-size:16px}.contact-section{padding-block:48px}.contact{flex-direction:column;align-items:stretch;gap:28px}.contact h2{font-size:29px}.contact p{font-size:16px;margin-top:16px}.contact-email{font-size:16px}.contact-actions{flex-direction:row;align-items:center;justify-content:space-between;gap:20px}.contact-actions button{padding-inline:16px}.contact-actions>div{gap:20px}footer{flex-wrap:wrap;gap:8px 16px;padding-block:24px;font-size:13px}footer span:nth-child(2){margin-left:0}footer>a{flex-basis:100%}.desktop-break{display:none}}
 @media(max-width:360px){.wordmark>span:last-child{display:none}.hero{column-gap:16px;grid-template-columns:minmax(0,1fr) 90px}.portrait{width:90px;height:106px}.hero h1{font-size:34px}.hero-foot{gap:8px 16px}.filters button{padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Homepage: a compact personal profile alongside the research introduction and news. */
+.home-section{display:grid;grid-template-columns:238px minmax(0,1fr);gap:68px;padding-block:66px 78px;align-items:start}
+.profile-rail{min-width:0;padding-right:28px;border-right:1px solid var(--line)}
+.profile-photo{width:188px;aspect-ratio:1;overflow:hidden;border-radius:50%;background:var(--cloud);border:5px solid var(--paper);box-shadow:0 0 0 1px var(--line);margin:0 0 24px}
+.profile-photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.profile-name{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:10px;margin-bottom:12px}
+.profile-name h1{font-size:33px;letter-spacing:-.04em;font-weight:800;line-height:1.18}
+.profile-name>span{font-size:16px;color:var(--blue);white-space:nowrap}
+.profile-role{font-size:15px;line-height:1.6;color:var(--ink);margin-bottom:12px}
+.profile-place{font-size:14px;color:var(--muted);margin-bottom:18px}
+.profile-links{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:14px;font-weight:700}
+.profile-links a{display:inline-flex;min-height:38px;align-items:center;border-bottom:1px solid transparent}
+.profile-links a:hover{color:var(--blue);text-decoration:none;border-bottom-color:currentColor}
+.home-main{min-width:0}
+.home-intro{max-width:790px}
+.home-intro h2{font-size:clamp(30px,3.2vw,43px);margin-bottom:23px}
+.home-intro p{font-size:17px;line-height:1.86;color:#354960;margin-bottom:17px;text-wrap:pretty}
+.home-intro p a{color:#1749ae;text-decoration:underline;text-decoration-color:#8da9dd;text-underline-offset:4px}
+.home-intro .home-invitation{font-size:16px;font-weight:700;color:var(--blue);margin:20px 0 0}
+.home-news{max-width:790px;margin-top:48px}
+.news-heading{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.news-heading h2{font-size:27px}
+.news-heading a{font-size:13px;font-weight:700;white-space:nowrap;border-bottom:1px solid currentColor}
+.news-heading a:hover{color:var(--blue);text-decoration:none}
+.news-list{list-style:none;padding:0;margin:0}
+.news-list li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;align-items:start;padding:14px 0;border-bottom:1px solid #e6ecf2;font-size:15px;line-height:1.65}
+.news-list li:last-child{border-bottom:0}
+.news-list time{color:var(--blue);font-weight:750;font-size:13px;white-space:nowrap;padding-top:2px}
+.news-list span{color:#354960}
+/* Education is the first full content section after the homepage opening. */
+.education-section{background:var(--cloud);border-block:1px solid #e6ecf2;padding-block:68px 74px}
+.education-heading{display:flex;justify-content:space-between;align-items:baseline;gap:28px;margin-bottom:30px}
+.education-heading h2{font-size:clamp(29px,3vw,38px)}
+.education-heading p{color:var(--muted);font-size:15px;margin:0;text-align:right}
+.education-list{border-top:1px solid var(--line)}
+.education-row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:25px;align-items:center;padding:27px 0;border-bottom:1px solid var(--line)}
+.education-logo{width:76px;height:76px;display:grid;place-items:center;flex-shrink:0}
+.education-logo img{width:76px;height:76px;object-fit:contain}
+.education-copy{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:baseline}
+.education-date{grid-column:2;grid-row:1;font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap;margin:0}
+.education-copy h3{grid-column:1;grid-row:1;font-size:22px;line-height:1.4;margin:0 0 10px}
+.education-copy h3 a:hover{color:var(--blue)}
+.education-degree{grid-column:1/-1;font-size:16px;line-height:1.55;color:var(--ink);margin:0 0 4px}
+.education-detail{grid-column:1/-1;color:var(--muted);font-size:15px;line-height:1.6;margin:0}
+.experience-section{display:grid;grid-template-columns:220px minmax(0,1fr);gap:68px;padding-block:86px 70px;border-top:1px solid var(--line)}
+.experience-section .section-heading h2{font-size:32px}
+.experience-list{max-width:760px}
+.experience-list .timeline-row{padding-bottom:35px}
+@media(max-width:1100px){.home-section{grid-template-columns:215px minmax(0,1fr);gap:42px}.profile-rail{padding-right:22px}.profile-photo{width:165px}.home-intro p{font-size:16px}.education-copy h3{font-size:20px}.experience-section{grid-template-columns:190px minmax(0,1fr);gap:48px}}
+@media(max-width:800px){.home-section{grid-template-columns:182px minmax(0,1fr);gap:32px;padding-block:46px 58px}.profile-photo{width:150px}.profile-name h1{font-size:29px}.home-intro h2{font-size:32px}.home-intro p{font-size:15px;line-height:1.76}.news-list li{grid-template-columns:90px minmax(0,1fr);gap:12px}.education-section{padding-block:56px}.education-heading{display:block}.education-heading p{text-align:left;margin-top:8px}.experience-section{grid-template-columns:1fr;gap:32px;padding-block:64px 50px}.header nav{overflow-x:auto;overscroll-behavior-inline:contain;justify-content:flex-start;gap:24px;scrollbar-width:none;white-space:nowrap}.header nav::-webkit-scrollbar{display:none}.header nav a{flex:none}}
+@media(max-width:560px){.home-section{display:block;padding-block:34px 48px}.profile-rail{display:grid;grid-template-columns:98px minmax(0,1fr);gap:0 17px;padding:0 0 26px;border-right:0;border-bottom:1px solid var(--line)}.profile-photo{grid-row:1/4;grid-column:1;width:98px;height:98px;margin:0}.profile-name{grid-row:1;grid-column:2;margin:0;align-self:end}.profile-name h1{font-size:27px}.profile-name>span{font-size:15px}.profile-role{grid-row:2;grid-column:2;font-size:13px;line-height:1.5;margin:4px 0 0}.profile-place{grid-row:3;grid-column:2;margin:5px 0 0;font-size:12px}.profile-links{grid-column:1/-1;grid-row:4;flex-direction:row;flex-wrap:wrap;gap:7px 18px;margin-top:18px;font-size:13px}.profile-links a{min-height:34px}.home-intro{padding-top:30px}.home-intro h2{font-size:28px;margin-bottom:14px}.home-intro p{font-size:15px;line-height:1.72;margin-bottom:14px}.home-intro .home-invitation{font-size:14px;margin-top:16px}.home-news{margin-top:34px}.news-heading{padding-bottom:12px}.news-heading h2{font-size:24px}.news-list li{grid-template-columns:1fr;gap:2px;padding:13px 0;font-size:14px}.education-section{padding-block:47px 52px}.education-heading{margin-bottom:23px}.education-heading h2{font-size:28px}.education-heading p{font-size:14px;line-height:1.6}.education-row{grid-template-columns:60px minmax(0,1fr);gap:15px;align-items:start;padding:23px 0}.education-logo,.education-logo img{width:56px;height:56px}.education-copy{display:block}.education-date{font-size:12px;margin-bottom:4px}.education-copy h3{font-size:17px;line-height:1.4;margin-bottom:8px}.education-degree{font-size:14px}.education-detail{font-size:13px}.experience-section{padding-block:55px 40px}.experience-section .section-heading h2{font-size:28px}.header nav{gap:12px;font-size:13px;justify-content:space-between}}

@@ -25,3 +25,9 @@ Mobile: identity and portrait stay in meaningful reading order; feature copy and
 ## Publication
 
 Continue the existing GitHub Pages site and repository. Publish only reviewed website files. Originals and skill data stay outside the public repository. Verify English default, the full Chinese switch, filtering, citation copy, video playback, and narrow/wide layout before release.
+
+## 2026-12-04 layout revision
+
+The owner asked for a first-page layout inspired by Wenhao Li's academic homepage and for education to lead the detailed sections. The opening is now a profile rail (portrait, name, role, contact links) paired with an introduction and three verified news items. This is followed by a separate education section before the project film. The three university emblems are unaltered official images displayed at modest size; source links are recorded beside the assets. The prior large-name hero and side-by-side education/experience layout are superseded.
+
+The page keeps its white/navy/cobalt system and self-hosted Manrope, but gives the portrait and institutional progression more weight. The news list is short because only confirmed milestones belong there. Mobile stacks the profile above the introduction and keeps the top navigation reachable. English remains the default; Chinese is selected explicitly.
