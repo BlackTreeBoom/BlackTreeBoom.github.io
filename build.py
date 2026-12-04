@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Build the bilingual static homepage using only the Python standard library."""
 import json
+from datetime import date
 from html import escape as e
 from pathlib import Path
 
@@ -31,6 +32,44 @@ def paper(p):
       <div class="paper-links"><a href="https://doi.org/{p['doi']}" target="_blank" rel="noopener noreferrer">DOI</a>
       <details><summary>BibTeX</summary><div class="bib-panel"><pre>{e(bib(p))}</pre><button class="copy-bib" type="button">{t('Copy citation', '复制引用')}</button></div></details></div>
       </div></article>'''
+
+def icon(name):
+    paths = {
+        'pin': '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+        'mail': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+        'github': '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.1-1.5 6.1-6.8a5.3 5.3 0 0 0-1.5-3.7 4.9 4.9 0 0 0-.1-3.7S17.4 1.8 16 3.3a13 13 0 0 0-7 0C7.6 1.8 5.4 2.2 5.4 2.2a4.9 4.9 0 0 0-.1 3.7A5.3 5.3 0 0 0 3.8 9.6c0 5.3 3.1 6.5 6.1 6.8A3.4 3.4 0 0 0 9 19v3"/>',
+        'scholar': '<path d="m2 10 10-5 10 5-10 5-10-5Z"/><path d="M6 12.5V17c3.5 2 8.5 2 12 0v-4.5M22 10v7"/>',
+        'file': '<path d="M6 2h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"/><path d="M14 2v6h5M8 13h8M8 17h8"/>',
+    }
+    return f'<svg class="profile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{paths[name]}</svg>'
+
+MONTHS = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')
+PAPER_NEWS = {
+    'shan2024obesity': (
+        'My first-author paper on overweight and obesity among people with severe mental disorders was published online in {journal}.',
+        '我以第一作者完成的严重精神障碍人群超重与肥胖研究在线发表于 {journal}。'),
+    'luo2025ventilation': (
+        'Our co-authored paper on window ventilation and depressive symptoms was published online in {journal} (2025 volume).',
+        '我参与合作的开窗通风与抑郁症状研究在线发表于 {journal}（正式卷期为 2025 年）。'),
+    'zhu2024metals': (
+        'Our co-authored paper on mixed-metal exposure and sleep was published online in {journal}.',
+        '我参与合作的混合金属暴露与睡眠研究在线发表于 {journal}。'),
+    'shan2024insomnia': (
+        'My first-author paper on insomnia, depression, and anxiety was published online in {journal}.',
+        '我以第一作者完成的失眠、抑郁与焦虑研究在线发表于 {journal}。'),
+}
+
+def news_item(when, en, zh):
+    day = date.fromisoformat(when if len(when) == 10 else when + '-01')
+    month_en = f'{MONTHS[day.month - 1]} {day.year}'
+    month_zh = f'{day.year} 年 {day.month} 月'
+    return f'<li><time datetime="{when}">{t(month_en, month_zh)}</time><span>{t(en, zh)}</span></li>'
+
+def paper_news(p):
+    doi = e(p['doi'])
+    journal = f'<a href="https://doi.org/{doi}" target="_blank" rel="noopener noreferrer" title="{e(p["title"])}"><em>{e(p["journal"])}</em></a>'
+    en, zh = PAPER_NEWS[p['id']]
+    return news_item(p['online_publication_date'], en.format(journal=journal), zh.format(journal=journal))
 
 education = [
  ('2024.09 — '+t('present','至今'), 'South China University of Technology', '华南理工大学',
@@ -76,6 +115,19 @@ nav = f'<a href="index.html">{t("Homepage","主页")}</a>' + ''.join(f'<a href="
 email = e(D['email'])
 a = D['achievement']
 social = ''.join(f'<a href="{e(D[k])}" target="_blank" rel="noopener noreferrer">{label}</a>' for k,label in [('github','GitHub'),('scholar','Google Scholar')] if D.get(k))
+profile_social = f'<a href="{e(D["github"])}" target="_blank" rel="noopener noreferrer">{icon("github")}<span>GitHub</span></a>'
+if D.get('scholar'):
+    profile_social += f'<a href="{e(D["scholar"])}" target="_blank" rel="noopener noreferrer">{icon("scholar")}<span>Google Scholar</span></a>'
+
+news_rows = [
+    ('2026-12', 2, 'Our team placed third worldwide in the NeurIPS 2026 RoboSyn-Challenge finals.', '团队在 NeurIPS 2026 RoboSyn-Challenge 决赛中获得全球第三名。'),
+    ('2026-12', 1, 'The SLA-TriMix report was registered as a NeurIPS 2026 workshop contribution.', 'SLA-TriMix 报告已登记为 NeurIPS 2026 workshop contribution。'),
+    ('2024-09', 0, 'I began doctoral study at South China University of Technology.', '我开始在华南理工大学攻读博士学位。'),
+]
+for publication in D['publications']:
+    news_rows.append((publication['online_publication_date'], 1, publication))
+news_rows.sort(key=lambda row: (row[0][:7], row[1]), reverse=True)
+news_html = ''.join(paper_news(row[2]) if len(row) == 3 else news_item(row[0], row[2], row[3]) for row in news_rows)
 head = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wei Shan · 单威 | Embodied Intelligence</title>
 <meta name="description" content="Wei Shan (单威), Ph.D. student at South China University of Technology. Embodied intelligence, robot learning, and the SLA-TriMix team’s third-place result at NeurIPS 2026 RoboSyn-Challenge.">
@@ -85,24 +137,21 @@ head = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 <meta property="og:image" content="https://blacktreeboom.github.io/assets/sla-trimix-poster.jpg">
 <link rel="canonical" href="https://blacktreeboom.github.io/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261204-landing1"><script src="app.js?v=20261204-landing1" defer></script></head>'''
+<link rel="stylesheet" href="styles.css?v=20261204-papers1"><script src="app.js?v=20261204-papers1" defer></script></head>'''
 html = head + f'''<body data-language="en"><a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="header-inner"><a class="wordmark" href="#home" aria-label="Wei Shan homepage"><span class="monogram" aria-hidden="true">ws.</span><span>Wei Shan</span></a><nav aria-label="Main navigation">{nav}</nav><div class="header-actions"><div class="language-switch" role="group" aria-label="Choose language"><button type="button" data-language-choice="en" aria-label="Switch to English" aria-pressed="true">EN</button><button type="button" data-language-choice="zh" aria-label="切换为中文" aria-pressed="false">中文</button></div><a class="cv-link" href="assets/wei-shan-cv.pdf" target="_blank" rel="noopener">{t('Download CV','下载简历')}</a></div></div></header>
 <main id="main"><section id="home" class="home-section wrap" aria-label="Homepage"><aside class="profile-rail">
 <figure class="profile-photo"><img src="assets/wei-shan.jpg" width="452" height="533" alt="Portrait of Wei Shan / 单威" fetchpriority="high"></figure>
 <div class="profile-name"><h1>{t('Wei Shan','单威')}</h1><span>{t('单威','Wei Shan')}</span></div>
-<p class="profile-role">{t('Ph.D. student · Embodied AI & robot learning','博士研究生 · 具身智能与机器人学习')}</p>
-<p class="profile-place">{t('Guangzhou, China','中国 · 广州')}</p>
-<div class="profile-links"><a href="mailto:{email}">{t('Email','邮箱')}</a>{social}<a href="assets/wei-shan-cv.pdf" target="_blank" rel="noopener">{t('CV / PDF','简历 / PDF')}</a></div>
+<p class="profile-role">{t('Ph.D. student','博士研究生')}</p>
+<p class="profile-focus">{t('Focusing on Embodied AI and robot learning.','专注于具身智能与机器人学习。')}</p>
+<p class="profile-place">{icon('pin')}<span>{t('Guangzhou, China','中国 · 广州')}</span></p>
+<div class="profile-links"><a href="mailto:{email}">{icon('mail')}<span>{t('Email','邮箱')}</span></a>{profile_social}<a href="assets/wei-shan-cv.pdf" target="_blank" rel="noopener">{icon('file')}<span>{t('CV / PDF','简历 / PDF')}</span></a></div>
 </aside><div class="home-main"><div class="home-intro"><h2>{t('About me','关于我')}</h2>
 <p>{t('I am a Ph.D. student in Information and Communication Engineering at the <a href="https://www2.scut.edu.cn/ft/" target="_blank" rel="noopener">School of Future Technology</a>, <a href="https://www.scut.edu.cn/" target="_blank" rel="noopener">South China University of Technology</a>, advised by <a href="https://scholar.google.com/citations?user=pPsNBWUAAAAJ" target="_blank" rel="noopener">Prof. Cen Chen</a>.', '我目前在<a href="https://www.scut.edu.cn/" target="_blank" rel="noopener">华南理工大学</a><a href="https://www2.scut.edu.cn/ft/" target="_blank" rel="noopener">未来技术学院</a>攻读信息与通信工程博士学位，导师是<a href="https://scholar.google.com/citations?user=pPsNBWUAAAAJ" target="_blank" rel="noopener">陈岑教授</a>。')}</p>
 <p>{t('My path began in biomedical engineering at Central South University, continued through brain science and cognition at Southern University of Science and Technology, and now leads to embodied intelligence. I study how robots can connect perception, semantic planning, and action—and recover when real-world execution goes wrong.', '我从中南大学的生物医学工程出发，在南方科技大学学习脑科学与认知，目前研究具身智能。我关注机器人如何连接感知、语义规划与行动，以及如何在真实环境中发现失败并恢复执行。')}</p>
 <p class="home-invitation">{t('I welcome conversations about robot learning and intelligent systems that serve real human needs.', '欢迎交流机器人学习，以及让智能系统服务真实需求的研究想法。')}</p></div>
-<section class="home-news" id="news"><div class="news-heading"><h2>{t('Latest news','最新动态')}</h2><a href="#work">{t('View the project','查看项目')}</a></div><ul class="news-list">
-<li><time datetime="2026-12">{t('Dec 2026','2026 年 12 月')}</time><span>{t('Our team placed third worldwide in the NeurIPS 2026 RoboSyn-Challenge finals.', '团队在 NeurIPS 2026 RoboSyn-Challenge 决赛中获得全球第三名。')}</span></li>
-<li><time datetime="2026-12">{t('Dec 2026','2026 年 12 月')}</time><span>{t('The SLA-TriMix report was registered as a NeurIPS 2026 workshop contribution.', 'SLA-TriMix 报告已登记为 NeurIPS 2026 workshop contribution。')}</span></li>
-<li><time datetime="2024-09">{t('Sep 2024','2024 年 9 月')}</time><span>{t('I began doctoral study at South China University of Technology.', '我开始在华南理工大学攻读博士学位。')}</span></li>
-</ul></section></div></section>
+<section class="home-news" id="news"><div class="news-heading"><h2>{t('Latest news','最新动态')}</h2><a href="#publications">{t('View all papers','查看全部论文')}</a></div><ul class="news-list">{news_html}</ul></section></div></section>
 <section id="education" class="education-section"><div class="wrap"><div class="education-heading"><h2>{t('Education','教育经历')}</h2><p>{t('From biomedical engineering to cognition and embodied intelligence.', '从生物医学工程、脑科学与认知，走向具身智能。')}</p></div><div class="education-list">{''.join(education_row(row) for row in education)}</div></div></section>
 <section id="work" class="feature-section" aria-labelledby="work-title"><div class="featured wrap"><div class="feature-copy"><h2 id="work-title">SLA-TriMix</h2><p class="feature-context">NeurIPS 2026 RoboSyn-Challenge</p><p class="award-result"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3h12v9a6 6 0 0 1-12 0V3Zm0 2H5v5a6 6 0 0 0 6 6M22 5h5v5a6 6 0 0 1-6 6M16 18v7M10 28h12M12 25h8"/></svg>{t('Third place worldwide','全球第三名')}</p><p class="feature-description">{t('Real-guided synthetic data generation and three-stage training for bimanual manipulation.', '真实数据引导的合成数据生成，<br>与面向双臂操作的三阶段训练。')}</p><p class="workshop-note">{t('Our report is registered as a<br>NeurIPS 2026 workshop contribution.', '团队报告已登记为<br>NeurIPS 2026 workshop contribution。')}</p><a class="feature-link" href="{e(a['competition_url'])}" target="_blank" rel="noopener">{t('Competition website','比赛官网')}</a></div>
 <figure class="film"><div class="video-shell"><video id="project-video" controls playsinline preload="none" poster="{e(a['poster'])}" data-manifest="{e(a['video'])}" aria-label="SLA-TriMix promotional video"></video><button id="film-play" class="film-play" type="button" hidden><span class="play-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z" fill="currentColor"/></svg>{t('Watch the film','播放宣传片')}</span></button></div><figcaption><span>{t('SLA-TriMix · Project film','SLA-TriMix · 项目宣传片')}</span><span>02:44</span></figcaption><p id="video-status" class="video-status" role="status" aria-live="polite"></p><noscript><p>Enable JavaScript to play the film.</p></noscript></figure></div></section>
@@ -124,8 +173,8 @@ header = header.replace('class="wordmark" href="#home"', 'class="wordmark" href=
 header = header.replace('href="#', 'href="profile.html#')
 header = header.replace('<a href="index.html">', '<a href="index.html" class="active" aria-current="page">', 1)
 home = html[html.index('<section id="home"'):html.index('<section id="education"')]
-home = home.replace('id="home"', 'id="homepage"', 1).replace('id="news"', 'id="landing-news"', 1).replace('href="#work"', 'href="profile.html#work"', 1)
-landing_head = head.replace('app.js?v=20261204-landing1', 'homepage.js?v=20261204-landing2')
+home = home.replace('id="home"', 'id="homepage"', 1).replace('id="news"', 'id="landing-news"', 1).replace('href="#publications"', 'href="profile.html#publications"', 1)
+landing_head = head.replace('app.js?v=20261204-papers1', 'homepage.js?v=20261204-papers1')
 legacy_hashes = ('home', 'news', 'education', 'work', 'research', 'publications', 'experience', 'honors', 'contact')
 legacy_redirect = '<script>if (/^#(' + '|'.join(legacy_hashes) + ')$/.test(location.hash)) location.replace("profile.html" + location.hash);</script>'
 landing_head = landing_head.replace('</head>', legacy_redirect + '</head>')

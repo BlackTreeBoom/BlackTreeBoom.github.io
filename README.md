@@ -59,3 +59,7 @@ The opening uses a personal profile rail beside a short bilingual introduction a
 ## Separate Homepage, 2026-12-04
 
 The site's root is now a standalone Homepage inspired by the owner's visual reference: portrait and contact information on the left, an introduction and verified news on the right. The previous full page is preserved at `profile.html`; its existing sections, CV, publications, university emblems and project film remain there. A new Homepage link precedes the previous Home link in both navigation bars. Legacy root hashes redirect to the matching full-page section.
+
+## Publication news and profile links, 2026-12-04
+
+Both pages now show all four verified journal publications in News, ordered by their online publication month. Each news line links to the paper DOI and distinguishes first-author papers from co-authored papers. Exact online dates are stored in `profile.json`; the evidence is recorded in the local skill's publication audit. The profile rail adds a research focus line and location, email, GitHub and CV icons. A Google Scholar link is shown only after the personal profile URL has been verified.

@@ -35,3 +35,7 @@ The page keeps its white/navy/cobalt system and self-hosted Manrope, but gives t
 ## Separate Homepage, 2026-12-04
 
 The root URL is an independent opening page. It uses the same verified profile and news source as the full profile, with the left portrait/contact rail and right introduction/news column from the owner's reference. Its introduction begins without a redundant heading, leaving the profile name as the main visual anchor. The prior page stays intact at `profile.html`; only a Homepage entry is added before its existing navigation. Existing section URLs redirect to the full profile. The shared stylesheet keeps both pages visually consistent while the landing page uses a small, dedicated language script.
+
+## Publication news and profile details, 2026-12-04
+
+The owner asked for the reference's research focus and icon-led contact rail, plus visible news about their own papers. The rail now spells out the actual embodied-AI focus and uses compact inline SVGs for location, institutional email, GitHub and the public CV. Seven news lines include the two December 2026 project milestones, four verified journal papers and the start of doctoral study. Journal links go directly to the corresponding DOI. The Google Scholar icon appears only when a personal profile URL is verified.
