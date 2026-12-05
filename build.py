@@ -137,9 +137,9 @@ head = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 <meta property="og:image" content="https://blacktreeboom.github.io/assets/sla-trimix-poster.jpg">
 <link rel="canonical" href="https://blacktreeboom.github.io/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261204-papers1"><script src="app.js?v=20261204-papers1" defer></script></head>'''
+<link rel="stylesheet" href="styles.css?v=20261205-nav1"><script src="app.js?v=20261205-nav1" defer></script></head>'''
 html = head + f'''<body data-language="en"><a class="skip" href="#main">Skip to content</a>
-<header class="header"><div class="header-inner"><a class="wordmark" href="#home" aria-label="Wei Shan homepage"><span class="monogram" aria-hidden="true">ws.</span><span>Wei Shan</span></a><nav aria-label="Main navigation">{nav}</nav><div class="header-actions"><div class="language-switch" role="group" aria-label="Choose language"><button type="button" data-language-choice="en" aria-label="Switch to English" aria-pressed="true">EN</button><button type="button" data-language-choice="zh" aria-label="切换为中文" aria-pressed="false">中文</button></div><a class="cv-link" href="assets/wei-shan-cv.pdf" target="_blank" rel="noopener">{t('Download CV','下载简历')}</a></div></div></header>
+<header class="header"><div class="header-inner"><a class="wordmark" href="#home" aria-label="Wei Shan homepage"><span class="monogram" aria-hidden="true">ws.</span><span>Wei Shan</span></a><nav aria-label="Main navigation">{nav}</nav><div class="header-actions"><div class="language-switch" role="group" aria-label="Choose language"><button type="button" data-language-choice="en" aria-label="Switch to English" aria-pressed="true">EN</button><button type="button" data-language-choice="zh" aria-label="切换为中文" aria-pressed="false">中文</button></div></div></div></header>
 <main id="main"><section id="home" class="home-section wrap" aria-label="Homepage"><aside class="profile-rail">
 <figure class="profile-photo"><img src="assets/wei-shan.jpg" width="452" height="533" alt="Portrait of Wei Shan / 单威" fetchpriority="high"></figure>
 <div class="profile-name"><h1>{t('Wei Shan','单威')}</h1><span>{t('单威','Wei Shan')}</span></div>
@@ -174,7 +174,7 @@ header = header.replace('href="#', 'href="profile.html#')
 header = header.replace('<a href="index.html">', '<a href="index.html" class="active" aria-current="page">', 1)
 home = html[html.index('<section id="home"'):html.index('<section id="education"')]
 home = home.replace('id="home"', 'id="homepage"', 1).replace('id="news"', 'id="landing-news"', 1).replace('href="#publications"', 'href="profile.html#publications"', 1)
-landing_head = head.replace('app.js?v=20261204-papers1', 'homepage.js?v=20261204-papers1')
+landing_head = head.replace('app.js?v=20261205-nav1', 'homepage.js?v=20261205-nav1')
 legacy_hashes = ('home', 'news', 'education', 'work', 'research', 'publications', 'experience', 'honors', 'contact')
 legacy_redirect = '<script>if (/^#(' + '|'.join(legacy_hashes) + ')$/.test(location.hash)) location.replace("profile.html" + location.hash);</script>'
 landing_head = landing_head.replace('</head>', legacy_redirect + '</head>')

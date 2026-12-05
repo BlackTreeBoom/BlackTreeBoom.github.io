@@ -20,6 +20,7 @@ python3 -m http.server 8765 --directory dist --bind 127.0.0.1
 `dist/` 即完整网站；无第三方字体、统计、追踪脚本和运行时外部依赖。禁用 JavaScript 时仍可阅读英文内容，并从资料页打开论文链接和查看 BibTeX。
 
 旧的根网址章节链接（例如 `/#education`）会转到 `profile.html#education`。主页导航中的 Homepage 指向独立首页；Home 及其他栏目指向完整资料页。
+顶部导航只保留页面入口和 EN / 中文按钮；公开 CV 仍可从左侧个人资料栏及联系区打开。
 
 ## GitHub Pages
 
