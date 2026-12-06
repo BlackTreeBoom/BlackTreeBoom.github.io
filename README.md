@@ -9,18 +9,17 @@
 - `dist/styles.css`：响应式版式。
 - `dist/app.js`：中英切换、第一作者筛选、引用与邮箱复制。
 - `dist/homepage.js`：独立首页的中英切换和旧章节链接兼容。
-- `make_cv.py`：生成不含电话、身份证信息等个人字段的公开版英文 CV。
+- `make_cv.py`：旧版简历生成脚本，仅供本地归档参考；当前网站不发布 PDF 简历。
 
 ```sh
 python3 build.py
-python3 make_cv.py  # 需安装 PyMuPDF；网页本身不依赖此库
 python3 -m http.server 8765 --directory dist --bind 127.0.0.1
 ```
 
 `dist/` 即完整网站；无第三方字体、统计、追踪脚本和运行时外部依赖。禁用 JavaScript 时仍可阅读英文内容，并从资料页打开论文链接和查看 BibTeX。
 
 旧的根网址章节链接（例如 `/#education`）会转到 `profile.html#education`。主页导航中的 Homepage 指向独立首页；Home 及其他栏目指向完整资料页。
-顶部导航只保留页面入口和 EN / 中文按钮；公开 CV 仍可从左侧个人资料栏及联系区打开。
+顶部导航只保留页面入口和 EN / 中文按钮；当前网站没有简历下载入口。
 
 ## GitHub Pages
 
@@ -43,7 +42,7 @@ The homepage includes the SLA-TriMix project, the team's third-place result at N
 
 The complete promotional film is served on demand from `dist/assets/sla-trimix/manifest.json` (2:44, 8.6 MB), with its original audio. It does not autoplay. Manrope is self-hosted with its OFL license.
 
-Edit `profile.json` for publication and project data, `build.py` for bilingual copy and page structure, and `dist/styles.css` for design. Run `python3 build.py` to rebuild HTML. Run `python3 make_cv.py` to regenerate the public PDF (requires PyMuPDF).
+Edit `profile.json` for publication and project data, `build.py` for bilingual copy and page structure, and `dist/styles.css` for design. Run `python3 build.py` to rebuild HTML.
 
 Design guidance: Anthropic Frontend Design skill. No third-party skill installer was executed.
 
@@ -59,8 +58,12 @@ The opening uses a personal profile rail beside a short bilingual introduction a
 
 ## Separate Homepage, 2026-12-04
 
-The site's root is now a standalone Homepage inspired by the owner's visual reference: portrait and contact information on the left, an introduction and verified news on the right. The previous full page is preserved at `profile.html`; its existing sections, CV, publications, university emblems and project film remain there. A new Homepage link precedes the previous Home link in both navigation bars. Legacy root hashes redirect to the matching full-page section.
+The site's root is now a standalone Homepage inspired by the owner's visual reference: portrait and contact information on the left, an introduction and verified news on the right. The previous full page is preserved at `profile.html`; its existing sections, publications, university emblems and project film remain there. A new Homepage link precedes the previous Home link in both navigation bars. Legacy root hashes redirect to the matching full-page section.
 
 ## Publication news and profile links, 2026-12-04
 
-Both pages now show all four verified journal publications in News, ordered by their online publication month. Each news line links to the paper DOI and distinguishes first-author papers from co-authored papers. Exact online dates are stored in `profile.json`; the evidence is recorded in the local skill's publication audit. The profile rail adds a research focus line and location, email, GitHub and CV icons. A Google Scholar link is shown only after the personal profile URL has been verified.
+Both pages now show all four verified journal publications in News, ordered by their online publication month. Each news line links to the paper DOI and distinguishes first-author papers from co-authored papers. Exact online dates are stored in `profile.json`; the evidence is recorded in the local skill's publication audit. The profile rail adds a research focus line and location, email and GitHub icons. A Google Scholar link is shown only after the personal profile URL has been verified.
+
+## Portrait and CV update, 2026-12-06
+
+The portrait uses a closer crop so the original image's white rectangular margin is not visible inside the circular frame. The person's face and original image file are unchanged. CV / PDF links were removed from both pages, and the PDF is absent from the published `dist/` directory. Local source documents remain in the private skill data.

@@ -39,7 +39,6 @@ def icon(name):
         'mail': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
         'github': '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.1-1.5 6.1-6.8a5.3 5.3 0 0 0-1.5-3.7 4.9 4.9 0 0 0-.1-3.7S17.4 1.8 16 3.3a13 13 0 0 0-7 0C7.6 1.8 5.4 2.2 5.4 2.2a4.9 4.9 0 0 0-.1 3.7A5.3 5.3 0 0 0 3.8 9.6c0 5.3 3.1 6.5 6.1 6.8A3.4 3.4 0 0 0 9 19v3"/>',
         'scholar': '<path d="m2 10 10-5 10 5-10 5-10-5Z"/><path d="M6 12.5V17c3.5 2 8.5 2 12 0v-4.5M22 10v7"/>',
-        'file': '<path d="M6 2h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"/><path d="M14 2v6h5M8 13h8M8 17h8"/>',
     }
     return f'<svg class="profile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{paths[name]}</svg>'
 
@@ -137,7 +136,7 @@ head = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 <meta property="og:image" content="https://blacktreeboom.github.io/assets/sla-trimix-poster.jpg">
 <link rel="canonical" href="https://blacktreeboom.github.io/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261205-nav1"><script src="app.js?v=20261205-nav1" defer></script></head>'''
+<link rel="stylesheet" href="styles.css?v=20261206-portrait1"><script src="app.js?v=20261206-portrait1" defer></script></head>'''
 html = head + f'''<body data-language="en"><a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="header-inner"><a class="wordmark" href="#home" aria-label="Wei Shan homepage"><span class="monogram" aria-hidden="true">ws.</span><span>Wei Shan</span></a><nav aria-label="Main navigation">{nav}</nav><div class="header-actions"><div class="language-switch" role="group" aria-label="Choose language"><button type="button" data-language-choice="en" aria-label="Switch to English" aria-pressed="true">EN</button><button type="button" data-language-choice="zh" aria-label="切换为中文" aria-pressed="false">中文</button></div></div></div></header>
 <main id="main"><section id="home" class="home-section wrap" aria-label="Homepage"><aside class="profile-rail">
@@ -146,7 +145,7 @@ html = head + f'''<body data-language="en"><a class="skip" href="#main">Skip to 
 <p class="profile-role">{t('Ph.D. student','博士研究生')}</p>
 <p class="profile-focus">{t('Focusing on Embodied AI and robot learning.','专注于具身智能与机器人学习。')}</p>
 <p class="profile-place">{icon('pin')}<span>{t('Guangzhou, China','中国 · 广州')}</span></p>
-<div class="profile-links"><a href="mailto:{email}">{icon('mail')}<span>{t('Email','邮箱')}</span></a>{profile_social}<a href="assets/wei-shan-cv.pdf" target="_blank" rel="noopener">{icon('file')}<span>{t('CV / PDF','简历 / PDF')}</span></a></div>
+<div class="profile-links"><a href="mailto:{email}">{icon('mail')}<span>{t('Email','邮箱')}</span></a>{profile_social}</div>
 </aside><div class="home-main"><div class="home-intro"><h2>{t('About me','关于我')}</h2>
 <p>{t('I am a Ph.D. student in Information and Communication Engineering at the <a href="https://www2.scut.edu.cn/ft/" target="_blank" rel="noopener">School of Future Technology</a>, <a href="https://www.scut.edu.cn/" target="_blank" rel="noopener">South China University of Technology</a>, advised by <a href="https://scholar.google.com/citations?user=pPsNBWUAAAAJ" target="_blank" rel="noopener">Prof. Cen Chen</a>.', '我目前在<a href="https://www.scut.edu.cn/" target="_blank" rel="noopener">华南理工大学</a><a href="https://www2.scut.edu.cn/ft/" target="_blank" rel="noopener">未来技术学院</a>攻读信息与通信工程博士学位，导师是<a href="https://scholar.google.com/citations?user=pPsNBWUAAAAJ" target="_blank" rel="noopener">陈岑教授</a>。')}</p>
 <p>{t('My path began in biomedical engineering at Central South University, continued through brain science and cognition at Southern University of Science and Technology, and now leads to embodied intelligence. I study how robots can connect perception, semantic planning, and action—and recover when real-world execution goes wrong.', '我从中南大学的生物医学工程出发，在南方科技大学学习脑科学与认知，目前研究具身智能。我关注机器人如何连接感知、语义规划与行动，以及如何在真实环境中发现失败并恢复执行。')}</p>
@@ -159,7 +158,7 @@ html = head + f'''<body data-language="en"><a class="skip" href="#main">Skip to 
 <section id="publications" class="publications-section"><div class="publication-layout wrap"><div class="section-heading"><div><h2>{t('Selected publications','代表论文')}</h2><p>{t('Earlier work in population and mental health.','此前在人群健康与精神健康领域的研究。')}</p></div><a class="subtle-link" href="assets/publications.bib" download>{t('Download BibTeX','下载 BibTeX')}</a></div><div class="publication-main"><div class="filters" role="group" aria-label="Filter publications"><button type="button" data-filter="all" aria-pressed="true">{t('All publications','全部论文')}</button><button type="button" data-filter="first" aria-pressed="false">{t('First author','第一作者')}</button><span id="paper-count" aria-live="polite">{len(D['publications'])} papers</span></div><div class="papers">{''.join(paper(p) for p in D['publications'])}</div></div></div></section>
 <section id="experience" class="experience-section wrap"><div class="section-heading"><h2>{t('Experience','实践经历')}</h2></div><div class="experience-list">{timeline(experience)}</div></section>
 <section id="honors" class="honors-section wrap"><h2>{t('Selected honors','部分荣誉')}</h2><ul class="honors"><li><strong>{t('Third place worldwide','全球第三名')}</strong><span>NeurIPS 2026 RoboSyn-Challenge</span></li><li><strong>{t('Outstanding Graduate','优秀毕业生')}</strong><span>{t('Southern University of Science and Technology','南方科技大学')}</span></li><li><strong>{t('First Prize','一等奖')}</strong><span>{t('Human Anatomy Drawing Competition, Central South University','中南大学人体解剖学绘图大赛')}</span></li><li><strong>{t('Second Prize','二等奖')}</strong><span>{t('University-level “Internet+” Innovation and Entrepreneurship Competition','“互联网+”大学生创新创业大赛 · 校级')}</span></li></ul></section>
-<section id="contact" class="contact-section"><div class="contact wrap"><div><h2>{t('Let’s exchange ideas.','一起交流新的想法。')}</h2><p>{t('For research conversations and collaboration.','欢迎学术交流与科研合作。')}</p><a class="contact-email" href="mailto:{email}">{email}</a></div><div class="contact-actions"><button id="copy-email" type="button">{t('Copy email','复制邮箱')}</button><div>{social}<a href="assets/wei-shan-cv.pdf" target="_blank" rel="noopener">CV / PDF</a></div></div></div></section>
+<section id="contact" class="contact-section"><div class="contact wrap"><div><h2>{t('Let’s exchange ideas.','一起交流新的想法。')}</h2><p>{t('For research conversations and collaboration.','欢迎学术交流与科研合作。')}</p><a class="contact-email" href="mailto:{email}">{email}</a></div><div class="contact-actions"><button id="copy-email" type="button">{t('Copy email','复制邮箱')}</button><div>{social}</div></div></div></section>
 <footer class="wrap"><span>© 2026 Wei Shan · 单威</span><span>{t('Updated December 2026','更新于 2026 年 12 月')}</span><a href="#home">{t('Back to top','回到顶部')}</a></footer></main><div id="toast" role="status" aria-live="polite"></div></body></html>'''
 # Preserve the full existing page at profile.html. Its sections and local anchors stay intact.
 profile_head = head.replace('content="https://blacktreeboom.github.io/"', 'content="https://blacktreeboom.github.io/profile.html"').replace('href="https://blacktreeboom.github.io/"', 'href="https://blacktreeboom.github.io/profile.html"')
@@ -174,7 +173,7 @@ header = header.replace('href="#', 'href="profile.html#')
 header = header.replace('<a href="index.html">', '<a href="index.html" class="active" aria-current="page">', 1)
 home = html[html.index('<section id="home"'):html.index('<section id="education"')]
 home = home.replace('id="home"', 'id="homepage"', 1).replace('id="news"', 'id="landing-news"', 1).replace('href="#publications"', 'href="profile.html#publications"', 1)
-landing_head = head.replace('app.js?v=20261205-nav1', 'homepage.js?v=20261205-nav1')
+landing_head = head.replace('app.js?v=20261206-portrait1', 'homepage.js?v=20261206-portrait1')
 legacy_hashes = ('home', 'news', 'education', 'work', 'research', 'publications', 'experience', 'honors', 'contact')
 legacy_redirect = '<script>if (/^#(' + '|'.join(legacy_hashes) + ')$/.test(location.hash)) location.replace("profile.html" + location.hash);</script>'
 landing_head = landing_head.replace('</head>', legacy_redirect + '</head>')

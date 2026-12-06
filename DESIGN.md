@@ -1,6 +1,6 @@
 # Wei Shan academic homepage
 
-Updated 2026-12-03. English on every fresh page load; EN / 中文 controls switch all bilingual content. The visual update preserves academic facts, publications, links, the complete video, and the public CV.
+Updated 2026-12-06. English on every fresh page load; EN / 中文 controls switch all bilingual content. The current site preserves academic facts, publications, links and the complete video. CV download links were removed on 2026-12-06.
 
 ## Direction
 
@@ -39,3 +39,7 @@ The root URL is an independent opening page. It uses the same verified profile a
 ## Publication news and profile details, 2026-12-04
 
 The owner asked for the reference's research focus and icon-led contact rail, plus visible news about their own papers. The rail now spells out the actual embodied-AI focus and uses compact inline SVGs for location, institutional email, GitHub and the public CV. Seven news lines include the two December 2026 project milestones, four verified journal papers and the start of doctoral study. Journal links go directly to the corresponding DOI. The Google Scholar icon appears only when a personal profile URL is verified.
+
+## Portrait refinement, 2026-12-06
+
+The original portrait image contains a rectangular white margin. Scale the image within the round container so that margin is cropped, then use a quiet single ring and soft shadow. This preserves the person's unedited face while removing the awkward square edge. The left rail now ends with Email and GitHub; the contact area also omits CV / PDF. The PDF itself is excluded from the public build.
