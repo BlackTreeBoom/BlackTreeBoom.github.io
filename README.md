@@ -67,3 +67,7 @@ Both pages now show all four verified journal publications in News, ordered by t
 ## Portrait and CV update, 2026-12-06
 
 The portrait uses a closer crop so the original image's white rectangular margin is not visible inside the circular frame. The person's face and original image file are unchanged. CV / PDF links were removed from both pages, and the PDF is absent from the published `dist/` directory. Local source documents remain in the private skill data.
+
+## Google Scholar profile, 2026-12-07
+
+The site owner supplied a newly public Google Scholar author profile. `profile.json` stores its concise `citations?user=Frz6EIIAAAAJ` URL. Both pages display a Google Scholar link in the profile rail; the full profile also links to it in Contact. The site does not copy citation metrics into static content.
