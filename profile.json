@@ -103,6 +103,9 @@
     "report_status": "Registered as a NeurIPS 2026 workshop contribution",
     "competition_url": "https://robosyn-bench.net/",
     "report_url": null,
+    "award_notice": "assets/robosyn-award-notification.jpg",
+    "award_notice_level": "Second Prize",
+    "award_notice_team": "MIAA-HCC",
     "video": "assets/sla-trimix/manifest.json",
     "poster": "assets/sla-trimix-poster.jpg"
   }

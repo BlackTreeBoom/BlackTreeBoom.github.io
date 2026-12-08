@@ -58,11 +58,12 @@ PAPER_NEWS = {
         '我以第一作者完成的失眠、抑郁与焦虑研究在线发表于 {journal}。'),
 }
 
-def news_item(when, en, zh):
+def news_item(when, en, zh, extra=''):
     day = date.fromisoformat(when if len(when) == 10 else when + '-01')
     month_en = f'{MONTHS[day.month - 1]} {day.year}'
     month_zh = f'{day.year} 年 {day.month} 月'
-    return f'<li><time datetime="{when}">{t(month_en, month_zh)}</time><span>{t(en, zh)}</span></li>'
+    news_class = ' class="news-award-item"' if extra else ''
+    return f'<li{news_class}><time datetime="{when}">{t(month_en, month_zh)}</time><span>{t(en, zh)}</span>{extra}</li>'
 
 def paper_news(p):
     doi = e(p['doi'])
@@ -126,7 +127,15 @@ news_rows = [
 for publication in D['publications']:
     news_rows.append((publication['online_publication_date'], 1, publication))
 news_rows.sort(key=lambda row: (row[0][:7], row[1]), reverse=True)
-news_html = ''.join(paper_news(row[2]) if len(row) == 3 else news_item(row[0], row[2], row[3]) for row in news_rows)
+award_notice = e(a['award_notice'])
+award_preview = f'''<a class="award-preview" href="{award_notice}" target="_blank" rel="noopener noreferrer" aria-label="View Team MIAA-HCC's RoboSynChallenge Second Prize award notification / 查看 MIAA-HCC 团队 RoboSynChallenge 二等奖通知">
+<span class="award-preview-image"><img src="{award_notice}" width="1033" height="1479" alt="" loading="lazy" decoding="async"></span>
+<span class="award-preview-caption">{t('Second Prize notice','二等奖通知')} <span aria-hidden="true">↗</span></span></a>'''
+news_html = ''.join(
+    paper_news(row[2]) if len(row) == 3 else
+    news_item(row[0], row[2], row[3], award_preview if row[1] == 2 else '')
+    for row in news_rows
+)
 head = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wei Shan · 单威 | Embodied Intelligence</title>
 <meta name="description" content="Wei Shan (单威), Ph.D. student at South China University of Technology. Embodied intelligence, robot learning, and the SLA-TriMix team’s third-place result at NeurIPS 2026 RoboSyn-Challenge.">
@@ -136,7 +145,7 @@ head = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 <meta property="og:image" content="https://blacktreeboom.github.io/assets/sla-trimix-poster.jpg">
 <link rel="canonical" href="https://blacktreeboom.github.io/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261206-portrait1"><script src="app.js?v=20261206-portrait1" defer></script></head>'''
+<link rel="stylesheet" href="styles.css?v=20261208-award1"><script src="app.js?v=20261206-portrait1" defer></script></head>'''
 html = head + f'''<body data-language="en"><a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="header-inner"><a class="wordmark" href="#home" aria-label="Wei Shan homepage"><span class="monogram" aria-hidden="true">ws.</span><span>Wei Shan</span></a><nav aria-label="Main navigation">{nav}</nav><div class="header-actions"><div class="language-switch" role="group" aria-label="Choose language"><button type="button" data-language-choice="en" aria-label="Switch to English" aria-pressed="true">EN</button><button type="button" data-language-choice="zh" aria-label="切换为中文" aria-pressed="false">中文</button></div></div></div></header>
 <main id="main"><section id="home" class="home-section wrap" aria-label="Homepage"><aside class="profile-rail">
