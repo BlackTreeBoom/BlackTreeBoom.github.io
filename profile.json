@@ -95,6 +95,11 @@
       "source": "https://pubmed.ncbi.nlm.nih.gov/38330694/"
     }
   ],
+  "scholarship": {
+    "name_en": "Chinese Government Scholarship",
+    "name_zh": "国家公派出国留学资格",
+    "month": "2026-05"
+  },
   "achievement": {
     "project": "SLA-TriMix",
     "competition": "NeurIPS 2026 RoboSyn-Challenge",
@@ -103,9 +108,10 @@
     "report_status": "Registered as a NeurIPS 2026 workshop contribution",
     "competition_url": "https://robosyn-bench.net/",
     "report_url": null,
-    "award_notice": "assets/robosyn-award-notification.jpg",
-    "award_notice_level": "Second Prize",
-    "award_notice_team": "MIAA-HCC",
+    "certificate": "assets/robosyn-2026-second-prize.pdf",
+    "certificate_preview": "assets/robosyn-2026-second-prize.jpg",
+    "prize": "Second Prize",
+    "team": "MIAA-HCC",
     "video": "assets/sla-trimix/manifest.json",
     "poster": "assets/sla-trimix-poster.jpg"
   }

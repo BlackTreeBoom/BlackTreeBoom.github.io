@@ -58,12 +58,15 @@ PAPER_NEWS = {
         '我以第一作者完成的失眠、抑郁与焦虑研究在线发表于 {journal}。'),
 }
 
-def news_item(when, en, zh, extra=''):
+def month_label(when):
     day = date.fromisoformat(when if len(when) == 10 else when + '-01')
     month_en = f'{MONTHS[day.month - 1]} {day.year}'
     month_zh = f'{day.year} 年 {day.month} 月'
+    return f'<time datetime="{when}">{t(month_en, month_zh)}</time>'
+
+def news_item(when, en, zh, extra=''):
     news_class = ' class="news-award-item"' if extra else ''
-    return f'<li{news_class}><time datetime="{when}">{t(month_en, month_zh)}</time><span>{t(en, zh)}</span>{extra}</li>'
+    return f'<li{news_class}>{month_label(when)}<span>{t(en, zh)}</span>{extra}</li>'
 
 def paper_news(p):
     doi = e(p['doi'])
@@ -114,23 +117,24 @@ def education_row(row):
 nav = f'<a href="index.html">{t("Homepage","主页")}</a>' + ''.join(f'<a href="#{i}">{t(en,zh)}</a>' for i,en,zh in [('home','Home','首页'),('education','Education','教育'),('work','Work','项目'),('publications','Publications','论文'),('contact','Contact','联系')])
 email = e(D['email'])
 a = D['achievement']
+team = e(a['team'])
+scholarship = D['scholarship']
 social = ''.join(f'<a href="{e(D[k])}" target="_blank" rel="noopener noreferrer">{label}</a>' for k,label in [('github','GitHub'),('scholar','Google Scholar')] if D.get(k))
 profile_social = f'<a href="{e(D["github"])}" target="_blank" rel="noopener noreferrer">{icon("github")}<span>GitHub</span></a>'
 if D.get('scholar'):
     profile_social += f'<a href="{e(D["scholar"])}" target="_blank" rel="noopener noreferrer">{icon("scholar")}<span>Google Scholar</span></a>'
 
 news_rows = [
-    ('2026-12', 2, 'Our team placed third worldwide in the NeurIPS 2026 RoboSyn-Challenge finals.', '团队在 NeurIPS 2026 RoboSyn-Challenge 决赛中获得全球第三名。'),
+    ('2026-12', 2, f'Our team, {team}, placed third worldwide in the NeurIPS 2026 RoboSyn-Challenge finals.', f'我们所在的 {team} 团队在 NeurIPS 2026 RoboSyn-Challenge 决赛中排名全球第三。'),
     ('2026-12', 1, 'The SLA-TriMix report was registered as a NeurIPS 2026 workshop contribution.', 'SLA-TriMix 报告已登记为 NeurIPS 2026 workshop contribution。'),
     ('2024-09', 0, 'I began doctoral study at South China University of Technology.', '我开始在华南理工大学攻读博士学位。'),
 ]
 for publication in D['publications']:
     news_rows.append((publication['online_publication_date'], 1, publication))
 news_rows.sort(key=lambda row: (row[0][:7], row[1]), reverse=True)
-award_notice = e(a['award_notice'])
-award_preview = f'''<a class="award-preview" href="{award_notice}" target="_blank" rel="noopener noreferrer" aria-label="View Team MIAA-HCC's RoboSynChallenge Second Prize award notification / 查看 MIAA-HCC 团队 RoboSynChallenge 二等奖通知">
-<span class="award-preview-image"><img src="{award_notice}" width="1033" height="1479" alt="" loading="lazy" decoding="async"></span>
-<span class="award-preview-caption">{t('Second Prize notice','二等奖通知')} <span aria-hidden="true">↗</span></span></a>'''
+award_preview = f'''<a class="award-preview" href="{e(a['certificate'])}" target="_blank" rel="noopener noreferrer" aria-label="View {team} RoboSynChallenge {e(a['prize'])} certificate (PDF) / 查看 {team} 团队 RoboSynChallenge 二等奖证书（PDF）">
+<span class="award-preview-image"><img src="{e(a['certificate_preview'])}" width="1817" height="1280" alt="" loading="lazy" decoding="async"></span>
+<span class="award-preview-caption">{t(e(a['prize']) + ' · PDF','二等奖证书 · PDF')} <span aria-hidden="true">↗</span></span></a>'''
 news_html = ''.join(
     paper_news(row[2]) if len(row) == 3 else
     news_item(row[0], row[2], row[3], award_preview if row[1] == 2 else '')
@@ -145,7 +149,7 @@ head = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 <meta property="og:image" content="https://blacktreeboom.github.io/assets/sla-trimix-poster.jpg">
 <link rel="canonical" href="https://blacktreeboom.github.io/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261208-award1"><script src="app.js?v=20261206-portrait1" defer></script></head>'''
+<link rel="stylesheet" href="styles.css?v=20261216-certificate1"><script src="app.js?v=20261206-portrait1" defer></script></head>'''
 html = head + f'''<body data-language="en"><a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="header-inner"><a class="wordmark" href="#home" aria-label="Wei Shan homepage"><span class="monogram" aria-hidden="true">ws.</span><span>Wei Shan</span></a><nav aria-label="Main navigation">{nav}</nav><div class="header-actions"><div class="language-switch" role="group" aria-label="Choose language"><button type="button" data-language-choice="en" aria-label="Switch to English" aria-pressed="true">EN</button><button type="button" data-language-choice="zh" aria-label="切换为中文" aria-pressed="false">中文</button></div></div></div></header>
 <main id="main"><section id="home" class="home-section wrap" aria-label="Homepage"><aside class="profile-rail">
@@ -155,6 +159,8 @@ html = head + f'''<body data-language="en"><a class="skip" href="#main">Skip to 
 <p class="profile-focus">{t('Focusing on Embodied AI and robot learning.','专注于具身智能与机器人学习。')}</p>
 <p class="profile-place">{icon('pin')}<span>{t('Guangzhou, China','中国 · 广州')}</span></p>
 <div class="profile-links"><a href="mailto:{email}">{icon('mail')}<span>{t('Email','邮箱')}</span></a>{profile_social}</div>
+<div class="profile-scholarship"><span class="scholarship-mark">CSC</span>
+<span>{t(e(scholarship['name_en']), e(scholarship['name_zh']))}{month_label(scholarship['month'])}</span></div>
 </aside><div class="home-main"><div class="home-intro"><h2>{t('About me','关于我')}</h2>
 <p>{t('I am a Ph.D. student in Information and Communication Engineering at the <a href="https://www2.scut.edu.cn/ft/" target="_blank" rel="noopener">School of Future Technology</a>, <a href="https://www.scut.edu.cn/" target="_blank" rel="noopener">South China University of Technology</a>, advised by <a href="https://scholar.google.com/citations?user=pPsNBWUAAAAJ" target="_blank" rel="noopener">Prof. Cen Chen</a>.', '我目前在<a href="https://www.scut.edu.cn/" target="_blank" rel="noopener">华南理工大学</a><a href="https://www2.scut.edu.cn/ft/" target="_blank" rel="noopener">未来技术学院</a>攻读信息与通信工程博士学位，导师是<a href="https://scholar.google.com/citations?user=pPsNBWUAAAAJ" target="_blank" rel="noopener">陈岑教授</a>。')}</p>
 <p>{t('My path began in biomedical engineering at Central South University, continued through brain science and cognition at Southern University of Science and Technology, and now leads to embodied intelligence. I study how robots can connect perception, semantic planning, and action—and recover when real-world execution goes wrong.', '我从中南大学的生物医学工程出发，在南方科技大学学习脑科学与认知，目前研究具身智能。我关注机器人如何连接感知、语义规划与行动，以及如何在真实环境中发现失败并恢复执行。')}</p>
